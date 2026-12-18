@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleMarket — Одежда и стиль</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ozon: #005bff;
+    --ozon-hover: #0046cc;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,.08);
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .logo {
+    font-size: 28px; font-weight: 800; color: var(--ozon);
+    letter-spacing: -0.5px; white-space: nowrap;
+  }
+  .search {
+    flex: 1; max-width: 640px; position: relative;
+  }
+  .search input {
+    width: 100%; padding: 12px 16px 12px 44px;
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 15px; outline: none; background: #fff;
+  }
+  .search input:focus { border-color: var(--ozon); }
+  .search::before {
+    content: "🔍"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    opacity: .5; font-size: 16px;
+  }
+  .header-nav { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
+  .header-nav a { color: var(--muted); }
+  .header-nav a:hover { color: var(--ozon); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(90deg, #005bff 0%, #00a3ff 100%);
+    color: #fff; padding: 80px 24px; text-align: center;
+  }
+  .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+  .hero p { font-size: 20px; opacity: .95; margin-bottom: 28px; }
+  .btn-primary {
+    display: inline-block; background: #fff; color: var(--ozon);
+    padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 16px;
+    transition: transform .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  /* Sections */
+  section { padding: 60px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h2 { font-size: 32px; font-weight: 700; margin-bottom: 32px; }
+
+  /* Categories */
+  .categories { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .cat {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 24px; white-space: nowrap; font-weight: 500; font-size: 15px;
+    transition: all .2s;
+  }
+  .cat:hover { border-color: var(--ozon); color: var(--ozon); }
+
+  /* Products */
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .product {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); transition: box-shadow .2s;
+  }
+  .product:hover { box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .product-img { height: 280px; background: #f8f9fa; position: relative; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; }
+  .discount {
+    position: absolute; top: 12px; left: 12px;
+    background: #ff4d4f; color: #fff; font-size: 13px; font-weight: 700;
+    padding: 4px 8px; border-radius: 6px;
+  }
+  .product-info { padding: 16px; }
+  .product-title { font-weight: 600; font-size: 15px; margin-bottom: 8px; line-height: 1.4; }
+  .product-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .product-price { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+  .product-old { color: var(--muted); text-decoration: line-through; font-size: 14px; margin-left: 8px; font-weight: 500; }
+  .btn-add {
+    width: 100%; margin-top: 12px; padding: 10px;
+    background: var(--ozon); color: #fff; border: none; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-size: 14px;
+  }
+  .btn-add:hover { background: var(--ozon-hover); }
+
+  /* Order form */
+  .order-section { background: #fff; }
+  .order-form {
+    max-width: 560px; margin: 0 auto; background: #f8fafc;
+    padding: 32px; border-radius: 16px; border: 1px solid var(--border);
+  }
+  .order-form h2 { text-align: center; margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 15px; font-family: inherit;
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .btn-submit {
+    width: 100%; padding: 14px; background: var(--ozon); color: #fff;
+    border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .btn-submit:hover { background: var(--ozon-hover); }
+
+  /* Footer */
+  footer {
+    background: #1a1a2e; color: #fff; padding: 48px 24px 24px;
+  }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-bottom: 32px; }
+  .footer-grid h4 { margin-bottom: 12px; font-size: 15px; }
+  .footer-grid a { display: block; color: #aaa; margin-bottom: 8px; font-size: 14px; }
+  .copyright { text-align: center; color: #666; font-size: 13px; border-top: 1px solid #333; padding-top: 16px; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    header { flex-wrap: wrap; }
+    .search { order: 3; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">StyleMarket</div>
+  <div class="search">
+    <input type="text" placeholder="Искать товары...">
+  </div>
+  <nav class="header-nav">
+    <a href="#catalog">Каталог</a>
+    <a href="#order">Заказать</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Одежда на каждый день</h1>
+    <p>Большой выбор футболок, худи, джинсов и аксессуаров с быстрой доставкой</p>
+    <a href="#catalog" class="btn-primary">Смотреть каталог</a>
+  </div>
+</section>
+
+<!-- Categories -->
+<section>
+  <div class="container">
+    <h2>Категории</h2>
+    <div class="categories">
+      <div class="cat">Футболки</div>
+      <div class="cat">Худи и свитшоты</div>
+      <div class="cat">Джинсы</div>
+      <div class="cat">Платья</div>
+      <div class="cat">Обувь</div>
+      <div class="cat">Аксессуары</div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="catalog" style="background:#fff;">
+  <div class="container">
+    <h2>Популярные товары</h2>
+    <div class="products">
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop" alt="Футболка">
+          <div class="discount">-20%</div>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Футболка базовая хлопок 60%</div>
+          <div class="product-desc">Мягкая футболка из смеси хлопка и синтетики. Идеальна на каждый день. Размеры XS–XL.</div>
+          <div class="product-price">299 ₽ <span class="product-old">399 ₽</span></div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=600&fit=crop" alt="Худи">
+        </div>
+        <div class="product-info">
+          <div class="product-title">Худи оверсайз</div>
+          <div class="product-desc">Уютное худи свободного кроя. Тёплый материал, капюшон с завязками. Унисекс.</div>
+          <div class="product-price">1 499 ₽</div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&h=600&fit=crop" alt="Джинсы">
+          <div class="discount">Хит</div>
+        </div>
+        <div class="product-info">
+          <div class="product-title">Джинсы slim fit</div>
+          <div class="product-desc">Классические джинсы зауженного кроя. Прочный деним, удобная посадка.</div>
+          <div class="product-price">2 199 ₽</div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600&h=600&fit=crop" alt="Платье">
+        </div>
+        <div class="product-info">
+          <div class="product-title">Платье летнее</div>
+          <div class="product-desc">Лёгкое платье из натуральных тканей. Отлично подходит для тёплой погоды.</div>
+          <div class="product-price">1 799 ₽</div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=600&fit=crop" alt="Кроссовки">
+        </div>
+        <div class="product-info">
+          <div class="product-title">Кроссовки белые</div>
+          <div class="product-desc">Удобные повседневные кроссовки. Лёгкая подошва, дышащий верх.</div>
+          <div class="product-price">3 499 ₽</div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=600&fit=crop" alt="Сумка">
+        </div>
+        <div class="product-info">
+          <div class="product-title">Сумка через плечо</div>
+          <div class="product-desc">Компактная сумка из экокожи. Удобный ремень, несколько отделений.</div>
+          <div class="product-price">899 ₽</div>
+          <button class="btn-add" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">В корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Order Form -->
+<section id="order" class="order-section">
+  <div class="container">
+    <form class="order-form" onsubmit="event.preventDefault(); alert('Заказ оформлен! Мы свяжемся с вами.');">
+      <h2>Оформление заказа</h2>
+      <div class="form-group">
+        <label>Имя и фамилия</label>
+        <input type="text" required placeholder="Иван Иванов">
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" required placeholder="+7 (999) 123-45-67">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" required placeholder="ivan@example.com">
+      </div>
+      <div class="form-group">
+        <label>Город</label>
+        <input type="text" required placeholder="Москва">
+      </div>
+      <div class="form-group">
+        <label>Адрес доставки</label>
+        <textarea required placeholder="Улица, дом, квартира"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Комментарий к заказу</label>
+        <textarea placeholder="Пожелания по доставке или размеру"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Оформить заказ</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Покупателям</h4>
+        <a href="#">Как сделать заказ</a>
+        <a href="#">Доставка и оплата</a>
+        <a href="#">Возврат товара</a>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <a href="#">О нас</a>
+        <a href="#">Контакты</a>
+        <a href="#">Партнёрам</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="#">8 800 555-35-35</a>
+        <a href="#">support@stylemarket.ru</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 StyleMarket. Все права защищены.</div>
+  </div>
+</footer>
+
+</body>
+</html>
